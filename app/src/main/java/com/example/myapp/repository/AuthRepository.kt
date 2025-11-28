@@ -17,12 +17,10 @@ class AuthRepository(
             if (loginResult.isSuccess && loginResult.getOrNull() == true) {
                 val userId = authService.getCurrentUserId()
                 if (userId != null) {
-                    // Get user data from Firestore
                     val user = firestoreService.getUser(userId)
                     if (user != null) {
                         Result.success(user)
                     } else {
-                        // Create user in Firestore if it doesn't exist
                         val currentUser = authService.getCurrentUser()
                         val newUser = User(
                             id = userId,
@@ -53,7 +51,6 @@ class AuthRepository(
             if (registerResult.isSuccess && registerResult.getOrNull() == true) {
                 val userId = authService.getCurrentUserId()
                 if (userId != null) {
-                    // Create user in Firestore
                     val user = User(
                         id = userId,
                         name = name,

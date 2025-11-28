@@ -28,17 +28,14 @@ class ForgotPasswordActivity : AppCompatActivity() {
     }
 
     private fun setupClickListeners() {
-        // Back button
         binding.ivBack.setOnClickListener {
             finish()
         }
 
-        // Send reset link button
         binding.btnSendResetLink.setOnClickListener {
             sendPasswordResetEmail()
         }
 
-        // Back to login
         binding.tvBackToLogin.setOnClickListener {
             finish()
         }
@@ -57,7 +54,6 @@ class ForgotPasswordActivity : AppCompatActivity() {
             return
         }
 
-        // Show loading state
         binding.btnSendResetLink.text = "Sending..."
         binding.btnSendResetLink.isEnabled = false
 
@@ -65,9 +61,8 @@ class ForgotPasswordActivity : AppCompatActivity() {
             try {
                 val result = auth.sendPasswordResetEmail(email).await()
                 showToast("Password reset link sent to your email")
-                finish() // Go back to login after successful send
+                finish()
             } catch (e: Exception) {
-                // Check for specific error types
                 when {
                     e.message?.contains("user-not-found") == true -> {
                         showToast("No account found with this email address")
@@ -77,17 +72,14 @@ class ForgotPasswordActivity : AppCompatActivity() {
                     }
                     e.message?.contains("network-request-failed") == true -> {
                         showToast("Network error. Please check your connection")
-                        // Fallback to showing instructions for offline case
                         showOfflineInstructions(email)
                     }
                     else -> {
                         showToast("Failed to send reset link: ${e.message}")
-                        // Fallback for any other errors
                         showOfflineInstructions(email)
                     }
                 }
             } finally {
-                // Reset button state
                 binding.btnSendResetLink.text = "Send Reset Link"
                 binding.btnSendResetLink.isEnabled = true
             }
@@ -100,7 +92,6 @@ class ForgotPasswordActivity : AppCompatActivity() {
     }
 
     private fun showOfflineInstructions(email: String) {
-        // If Firebase fails, show helpful instructions
         val message = """
             If you have an account with us, we've sent a password reset link to:
             $email

@@ -27,7 +27,6 @@ class ProductAdapter(private var products: List<Product>) :
         private val btnAddToCart: TextView = itemView.findViewById(R.id.btnAddToCart)
 
         fun bind(product: Product) {
-            // Set product image using ProductImages utility
             val productImage = ProductImages.getRandomProductImage()
             ivProduct.setImageResource(productImage)
 
@@ -38,20 +37,16 @@ class ProductAdapter(private var products: List<Product>) :
             tvRating.text = product.rating.toString()
             tvSold.text = "• ${product.sold} sold"
 
-            // Set favorite state
             val isFavorite = favoriteStates[adapterPosition] ?: false
             updateFavoriteIcon(isFavorite)
 
-            // Favorite button click listener
             ivFavorite.setOnClickListener {
                 val currentState = favoriteStates[adapterPosition] ?: false
                 favoriteStates[adapterPosition] = !currentState
                 updateFavoriteIcon(!currentState)
             }
 
-            // Add to cart button click listener
             btnAddToCart.setOnClickListener {
-                // TODO: Implement add to cart functionality
             }
         }
 

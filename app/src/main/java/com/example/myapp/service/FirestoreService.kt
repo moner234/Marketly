@@ -9,7 +9,6 @@ import kotlinx.coroutines.tasks.await
 class FirestoreService {
     private val db: FirebaseFirestore = FirebaseFirestore.getInstance()
 
-    // User operations
     suspend fun createUser(userId: String, user: User) {
         db.collection("users").document(userId).set(user).await()
     }
@@ -22,7 +21,6 @@ class FirestoreService {
         }
     }
 
-    // Product operations
     suspend fun getProducts(): List<Product> {
         return try {
             db.collection("products")
@@ -45,7 +43,6 @@ class FirestoreService {
         }
     }
 
-    // Add sample products (for testing)
     suspend fun addSampleProducts() {
         val sampleProducts = listOf(
             Product(

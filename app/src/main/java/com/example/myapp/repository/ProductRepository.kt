@@ -8,7 +8,6 @@ import kotlinx.coroutines.flow.flow
 class ProductRepository(private val firestoreService: FirestoreService) {
 
     suspend fun initializeSampleData() {
-        // Add sample products to Firestore
         firestoreService.addSampleProducts()
     }
 
@@ -17,7 +16,6 @@ class ProductRepository(private val firestoreService: FirestoreService) {
             val products = firestoreService.getProducts()
             emit(products)
         } catch (e: Exception) {
-            // Fallback to empty list if Firestore fails
             emit(emptyList())
         }
     }

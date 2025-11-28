@@ -26,7 +26,6 @@ class LoginActivity : AppCompatActivity() {
 
         authManager = AuthManager(this)
 
-        // Check if already logged in
         if (authService.isLoggedIn() || authManager.isLoggedIn()) {
             redirectToMainActivity()
             return
@@ -74,7 +73,6 @@ class LoginActivity : AppCompatActivity() {
                 if (result.isSuccess) {
                     val user = result.getOrNull()
                     if (user != null) {
-                        // Save user locally
                         authManager.saveUser(user)
                         showToast("Login successful!")
                         redirectToMainActivity()

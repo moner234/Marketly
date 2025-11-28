@@ -13,6 +13,5 @@ data class Product(
     val description: String = "",
     val createdAt: Long = System.currentTimeMillis()
 ) {
-    // No-argument constructor for Firestore
     constructor() : this("", "", 0.0, 0.0, 0, "", 0f, 0, "", "", 0L)
 }

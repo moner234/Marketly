@@ -35,7 +35,7 @@ class HomeFragment : Fragment() {
     private fun setupRecyclerView() {
         productAdapter = ProductAdapter(emptyList())
         binding.rvProducts.apply {
-            layoutManager = LinearLayoutManager(requireContext()) // Changed to LinearLayout
+            layoutManager = LinearLayoutManager(requireContext())
             adapter = productAdapter
         }
     }

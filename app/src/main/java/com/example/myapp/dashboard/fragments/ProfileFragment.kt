@@ -44,13 +44,11 @@ class ProfileFragment : Fragment() {
             binding.tvName.text = user.name
             binding.tvEmail.text = user.email
         } else {
-            // If no user data in local storage, try to get from Firebase
             val currentUser = authService.getCurrentUser()
             currentUser?.let { firebaseUser ->
                 binding.tvName.text = firebaseUser.displayName ?: "User"
                 binding.tvEmail.text = firebaseUser.email ?: "No email"
             } ?: run {
-                // If no user at all, redirect to login
                 redirectToLogin()
             }
         }
@@ -93,16 +91,12 @@ class ProfileFragment : Fragment() {
 
     private fun logout() {
         try {
-            // Clear Firebase authentication
             authService.logout()
 
-            // Clear local storage
             authManager.logout()
 
-            // Show success message
             Toast.makeText(requireContext(), "Logged out successfully", Toast.LENGTH_SHORT).show()
 
-            // Redirect to login
             redirectToLogin()
 
         } catch (e: Exception) {

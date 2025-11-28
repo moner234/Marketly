@@ -27,7 +27,6 @@ class MainActivity : AppCompatActivity() {
         val firestoreService = FirestoreService()
         authRepository = AuthRepository(authService, firestoreService)
 
-        // Check authentication - if not logged in, go to login
         if (!authManager.isLoggedIn() && !authRepository.isLoggedIn()) {
             redirectToLogin()
             return
@@ -36,7 +35,6 @@ class MainActivity : AppCompatActivity() {
         setupToolbar()
         setupBottomNavigation()
 
-        // Load home fragment by default
         if (savedInstanceState == null) {
             supportFragmentManager.beginTransaction()
                 .replace(binding.fragmentContainer.id, HomeFragment())
@@ -89,7 +87,6 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        // Double-check authentication when activity resumes
         if (!authManager.isLoggedIn() && !authRepository.isLoggedIn()) {
             redirectToLogin()
         }

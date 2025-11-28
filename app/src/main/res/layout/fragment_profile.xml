@@ -13,7 +13,6 @@
         android:padding="16dp"
         android:paddingBottom="80dp">
 
-        <!-- All your existing profile content remains the same -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

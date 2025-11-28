@@ -135,7 +135,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Register Section - Made more prominent -->
+        <!-- Register Section -->
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

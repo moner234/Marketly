@@ -20,7 +20,6 @@ class FirebaseAuthService {
         return try {
             val result = auth.createUserWithEmailAndPassword(email, password).await()
 
-            // Update user profile with name
             val profileUpdates = UserProfileChangeRequest.Builder()
                 .setDisplayName(name)
                 .build()
