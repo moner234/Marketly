@@ -14,7 +14,6 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <!-- Product Image with Favorite Button -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="120dp"
