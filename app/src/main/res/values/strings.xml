@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Marketly</string>
+    <string name="login">Login</string>
+    <string name="register">Register</string>
+    <string name="email">Email</string>
+    <string name="password">Password</string>
+    <string name="full_name">Full Name</string>
+    <string name="search_products">Search products...</string>
+    <string name="logout">Logout</string>
+    <string name="no_account">Don\'t have an account? Register</string>
+    <string name="have_account">Already have an account? Login</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="reset_password">Reset your password</string>
+    <string name="send_reset_link">Send Reset Link</string>
+    <string name="enter_email_instructions">Enter your email address and we\'ll send you a link to reset your password.</string>
+    <string name="remember_password">Remember your password?</string>
+    <string name="back_to_login">Back to login</string>
+</resources>
